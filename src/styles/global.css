@@ -5,7 +5,7 @@
   --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Cascadia Mono", monospace;
 
-  /* Light Surfaces */
+  /* 浅色暖纸表面色 */
   --color-paper: #F7F6F1;
   --color-paper-warm: #EFECE3;
   --color-surface: #FFFFFF;
@@ -13,14 +13,14 @@
   --color-surface-chrome: #F4F4F0;
   --color-surface-hover: #F3F2EC;
 
-  /* Sage Showcase Frame */
+  /* 鼠尾草绿截图画框渐变色 */
   --color-sage-frame: #DCE5DF;
   --color-sage-frame-start: #DAE4DE;
   --color-sage-frame-mid: #E3ECE6;
   --color-sage-frame-end: #D2DFD7;
   --color-sage-soft: #E8EFEA;
 
-  /* Forest Brand & Dark Band */
+  /* 深墨绿品牌色与深色区块层次色 */
   --color-forest-deep: #103127;
   --color-forest-mid: #164737;
   --color-forest-primary: #14543F;
@@ -32,12 +32,12 @@
   --color-forest-ink: #D2E2DB;
   --color-forest-ink-muted: #B2C9C0;
 
-  /* Ink & Accessible Text (WCAG AA >= 4.5:1 on light surfaces) */
+  /* 正文与辅助文字色（全量满足 WCAG AA >= 4.5:1 对比度） */
   --color-ink: #16231C;
   --color-ink-muted: #4A5950;
   --color-ink-subtle: #5C6B63;
 
-  /* Accents & Brand Social Colors */
+  /* 点缀色与官方社媒品牌色（含高对比文字专用色） */
   --color-gold: #E2B86B;
   --color-gold-deep: #D9A44B;
   --color-mint: #59C196;
@@ -48,13 +48,13 @@
   --color-weibo: #E6162D;
   --color-weibo-text: #BE1224;
 
-  /* Decorative Tactile Paper Props */
+  /* 首屏手账装饰卡片材质色 */
   --color-tape-warm: #DFC9A4;
   --color-tape-sage: #B8D0C0;
   --color-diary-pink: #FDECEF;
   --color-note-cream: #F4F1DC;
 
-  /* Focus Ring */
+  /* 全局键盘焦点环主色 */
   --color-ring: #14543F;
 }
 

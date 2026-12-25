@@ -9,6 +9,9 @@ interface LanguageSwitcherProps {
   onAfterSelect?: () => void;
 }
 
+/**
+ * 切换目标语言：写入 localStorage 持久化用户手动选择，并保留当前锚点平滑跳转
+ */
 export function navigateToLocale(target: Locale) {
   try {
     localStorage.setItem('xr_lang', target);

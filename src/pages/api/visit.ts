@@ -1,3 +1,11 @@
+/**
+ * 公开访问上报接口：POST /api/visit
+ * ------------------------------------------------------------
+ * - 过滤常见爬虫 / 自动化监控请求；
+ * - 仅从 Vercel 边缘节点读取粗粒度国家/省份头，不解析城市与运营商；
+ * - 客户端 IP 仅在内存中单向哈希用于去重，绝不落盘；
+ * - 忽略 /admin-stats 自身访问，避免污染统计数据。
+ */
 import type { APIRoute } from 'astro';
 import { formatCoarseRegion } from '../../lib/geo-names';
 import { recordVisit } from '../../lib/analytics-store';
@@ -45,19 +53,19 @@ export const POST: APIRoute = async ({ request }) => {
       }
     }
 
-    // Never track admin dashboard views
+    // 忽略站长统计页与 API 自身请求
     if (rawPath.startsWith('/admin-stats') || rawPath.startsWith('/api')) {
       return new Response(null, { status: 204 });
     }
 
-    // Coarse Country / Province ONLY from Vercel Edge headers (never city/street/ISP)
+    // 仅从 Vercel 边缘请求头读取粗粒度国家/省份信息（不读取城市、街道或运营商）
     const country =
       request.headers.get('x-vercel-ip-country') ||
       request.headers.get('cf-ipcountry');
     const region = request.headers.get('x-vercel-ip-country-region');
     const coarseRegion = formatCoarseRegion(country, region);
 
-    // Raw IP is used strictly in-memory for an irreversible salted hash, never stored
+    // 原始 IP 仅在内存中参与不可逆哈希计算，不会持久化存储
     const ip = extractClientIp(request);
 
     await recordVisit({

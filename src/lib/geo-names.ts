@@ -1,7 +1,8 @@
 /**
- * Coarse geographic label mapper (Country / Province level ONLY).
- * Intentionally avoids raw IPs, cities, districts, ISPs, or coordinates
- * to respect visitor privacy while giving the site owner macro traffic insight.
+ * 粗粒度地理区域名称映射（仅精确到「国家 / 省份」级）
+ * ------------------------------------------------------------
+ * 出于隐私克制原则，本模块刻意不解析也不展示原始 IP、区县街道、运营商或经纬度，
+ * 仅将 Vercel 边缘节点注入的国家/省份代码转换为可读中文标签。
  */
 
 const COUNTRY_NAMES: Record<string, string> = {
@@ -37,8 +38,8 @@ const COUNTRY_NAMES: Record<string, string> = {
 };
 
 /**
- * Supports both ISO 3166-2:CN letter codes (BJ/GD/ZJ...) and
- * numeric administrative codes (11/44/33...) sent by Vercel Edge headers.
+ * 同时兼容 ISO 3166-2:CN 字母省份码（如 BJ/GD/ZJ）
+ * 与 Vercel Edge 边缘头常用的数字行政区划码（如 11/44/33）
  */
 const CN_PROVINCE_NAMES: Record<string, string> = {
   BJ: '北京',
@@ -106,8 +107,9 @@ const CN_PROVINCE_NAMES: Record<string, string> = {
 };
 
 /**
- * Converts Vercel edge geo headers into a coarse Country/Province label.
- * Never returns city, street, ISP, or IP address.
+ * 将 Vercel 边缘节点地理请求头格式化为粗粒度地域名称
+ * - 中国大陆：显示「中国 · 省份」（若无省份码则仅显示「中国大陆」）
+ * - 其他国家/地区：仅显示国家或地区名，不暴露城市与具体 IP
  */
 export function formatCoarseRegion(
   rawCountry?: string | null,

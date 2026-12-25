@@ -1,3 +1,11 @@
+/**
+ * 站长私密统计查询与口令认证接口：/api/stats
+ * ------------------------------------------------------------
+ * - GET    /api/stats：校验 HttpOnly HMAC Cookie 后返回最新统计快照；
+ * - POST   /api/stats：校验 STATS_ACCESS_KEY 口令并签发 14 天有效期的 HttpOnly 会话 Cookie；
+ * - DELETE /api/stats：清除会话 Cookie（锁定退出）；
+ * - 安全兜底：生产环境未配置 STATS_ACCESS_KEY 时返回 503，绝不裸奔暴露数据。
+ */
 import crypto from 'node:crypto';
 import type { APIRoute } from 'astro';
 import { getAnalyticsSnapshot } from '../../lib/analytics-store';

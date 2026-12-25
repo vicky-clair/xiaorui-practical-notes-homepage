@@ -1,3 +1,10 @@
+/**
+ * 隐私优先的站点访问统计存储层
+ * ------------------------------------------------------------
+ * - 生产环境（Vercel）：通过 REST Pipeline 直连 Upstash Redis / Vercel KV，零额外 SDK 依赖；
+ * - 本地开发（npm run dev）：未配置 Redis 时自动降级写入 `.astro/dev-analytics.json` 方便调试；
+ * - 隐私保护：原始 IP 仅在内存中加盐 SHA-256 单向哈希用于 UV 去重（HyperLogLog），绝不落盘。
+ */
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -89,7 +96,7 @@ export function getStorageMode(): 'redis' | 'local-dev' | 'unconfigured' {
   return 'unconfigured';
 }
 
-/** Returns current date parts in Asia/Shanghai (UTC+8) */
+/** 获取当前北京时间（UTC+8）的年、月、日键名 */
 function getShanghaiDateParts(date = new Date()) {
   const utcMs = date.getTime() + date.getTimezoneOffset() * 60_000;
   const shanghai = new Date(utcMs + 8 * 3_600_000);
@@ -142,8 +149,8 @@ function getRecentYearKeys(count: number): { key: string; label: string }[] {
 }
 
 /**
- * Generates an irreversible salted visitor hash purely for UV deduplication.
- * Raw IP addresses are never persisted or exposed.
+ * 生成按周期隔离的不可逆访客指纹（仅用于 UV 去重统计）
+ * 原始 IP 与 User-Agent 不会被持久化存储，也无法反向还原
  */
 export function buildVisitorFingerprint(
   ip: string,

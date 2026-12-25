@@ -219,7 +219,6 @@ export interface PageDictionary {
       emailPrefix: string;
       privacy: string;
       faq: string;
-      githubIssues: string;
     };
     copyrightSuffix: string;
     backToTop: string;
@@ -568,7 +567,6 @@ export const TRANSLATIONS: Record<Locale, PageDictionary> = {
         emailPrefix: '发邮件：',
         privacy: '隐私政策（中/英）',
         faq: '常见问题解答',
-        githubIssues: 'GitHub 问题反馈',
       },
       copyrightSuffix: '保留所有权利。',
       backToTop: '返回顶部',
@@ -918,7 +916,6 @@ export const TRANSLATIONS: Record<Locale, PageDictionary> = {
         emailPrefix: 'Email: ',
         privacy: 'Privacy Policy (CN/EN)',
         faq: 'FAQ',
-        githubIssues: 'GitHub Issues',
       },
       copyrightSuffix: 'All rights reserved.',
       backToTop: 'Back to top',
@@ -1268,7 +1265,6 @@ export const TRANSLATIONS: Record<Locale, PageDictionary> = {
         emailPrefix: 'メール：',
         privacy: 'プライバシーポリシー（中/英）',
         faq: 'よくある質問',
-        githubIssues: 'GitHub Issues',
       },
       copyrightSuffix: 'All rights reserved.',
       backToTop: 'トップへ戻る',

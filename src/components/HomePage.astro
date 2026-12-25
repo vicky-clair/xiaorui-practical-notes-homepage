@@ -20,6 +20,10 @@ interface Props {
   autoDetectLocale?: boolean;
 }
 
+/**
+ * 三语共享首页容器（由 /、/en/、/ja/ 三个静态路由共同复用）
+ * 通过 Astro `getImage()` 在构建期将 3 张应用实景图预优化为 WebP 并携带精确尺寸，消除首屏 CLS 抖动。
+ */
 const { lang = 'zh', autoDetectLocale = false } = Astro.props;
 
 const [outlineOpt, splitOpt, cleanOpt] = await Promise.all([
